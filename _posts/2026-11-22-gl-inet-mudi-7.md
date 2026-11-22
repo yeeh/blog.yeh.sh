@@ -18,6 +18,8 @@ tags: 随身路由器 GL.iNet Mudi7 openwrt AdGuardHome MosDNS Mihomo
 
 我接上 Codex 后，很快部署好了 AdGuard Home、MosDNS、Mihomo 这套组合。底层就是 OpenWrt，也可以直接打开 LuCI，整体可玩性很高。
 
+![GL.iNet Mudi 7 与传统旅行路由器组合、充电宝体积对比](/uploads/2026/11-22-gl-inet-mudi-7-size-comparison.jpg)
+
 ## 优点很明确
 
 1. **📦 体积比传统组合友好很多**
