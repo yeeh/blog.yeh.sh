@@ -56,4 +56,8 @@ tags: 随身路由器 GL.iNet Mudi7 openwrt AdGuardHome MosDNS Mihomo
 
    正面的大黑边比较抢眼，观感上有些年代感。
 
+## 实测速率
+
+在手机蜂窝 1500 Mbps 的环境下，Mudi 7 开启 Wi-Fi 5 GHz 频段 160 MHz 频宽，实测速度达到 1196 Mbps。
+
 总体来说，Mudi 7 不算便宜，也并非完美；但如果你需要的是一台把蜂窝网络、路由、Wi‑Fi、DNS 和代理能力尽量整合在一起的移动设备，它目前确实是一个很省心的方案。
