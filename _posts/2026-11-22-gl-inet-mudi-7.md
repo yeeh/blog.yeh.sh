@@ -8,15 +8,15 @@ tags: 随身路由器 GL.iNet Mudi7 openwrt AdGuardHome MosDNS Mihomo
 
 旅行路由器这两年很火。常见组合是中兴 F50/V50 搭配 Cudy TR3000、GL.iNet MT3000 或 MT3600BE。
 
-我去年放在车上的方案是 Ubiquiti UX + F50。它们当然能用，但整套设备加上电源和线材，体积、重量都不太友好。
+之前车上用的方案是 Ubiquiti UX + F50。它们当然能用，但整套设备加上电源和线材，体积、重量都不太友好。
 
 而且，折腾这类设备通常不只是为了“能上网”——MacBook 直接连 iPhone 也能解决基础联网。真正的需求，是在蜂窝网络后面接一套 OpenWrt/iStoreOS，实现回家访问、代理分流、DNS 处理等能力。
 
 后来也研究过 U60 Pro。它同样基于定制 OpenWrt，但实际折腾和维护还是不够顺手。
 
-最近终于拿到欧版 GL.iNet Mudi 7。价格确实不便宜，但它让我觉得，车载网络设备的形态可能终于接近一个相对完整的答案了。还是期待未来有手机厂商做出类似产品，把体积再压缩一些。
+最近终于拿到欧版 GL.iNet Mudi 7。价格确实不便宜，但车载网络设备的形态可能终于接近一个相对完整的答案了。还是期待未来有手机厂商做出类似产品，把体积再压缩一些。
 
-我接上 Codex 后，很快部署好了 AdGuard Home、MosDNS、Mihomo 这套组合。底层就是 OpenWrt，也可以直接打开 LuCI，整体可玩性很高。
+接上 Codex 后，很快部署好了 AdGuard Home、MosDNS、Mihomo 这套组合。底层就是 OpenWrt，也可以直接打开 LuCI，整体可玩性很高。
 
 ![GL.iNet Mudi 7 与传统旅行路由器组合、充电宝体积对比](/uploads/2026/11-22-gl-inet-mudi-7-size-comparison.jpg)
 
@@ -28,7 +28,7 @@ tags: 随身路由器 GL.iNet Mudi7 openwrt AdGuardHome MosDNS Mihomo
 
 2. **⚙️ 原生 OpenWrt，2GB 内存够用**
 
-   我的建议是直接在系统里部署服务，不必折腾 Docker。因为网络切换时 Docker 网络可能会被刷新，恢复和维持状态都比较慢。
+   建议直接在系统里部署服务，不必折腾 Docker。因为网络切换时 Docker 网络可能会被刷新，恢复和维持状态都比较慢。
 
 3. **🧩 系统内直接安装 AdGuard Home，省很多维护成本**
 
