@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 const page = { title: '404 Page Not Found', url: '/404.html', tags: [] };
 ---
-<Base title="404 Page Not Found" page={page}>
+<Base title="404 Page Not Found" page={page} refresh="8; url=https://blog.yeh.sh/">
 <h1>404 Page Not Found</h1>
-<a href="https://blog.yeh.sh">auto redirecting to homepage...</a>
-<meta http-equiv="refresh" content="8; url=https://blog.yeh.sh" />
+<a href="https://blog.yeh.sh/">auto redirecting to homepage...</a>
 </Base>

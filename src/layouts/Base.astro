@@ -1,20 +1,23 @@
 ---
 import { site, friendLinks } from '../lib/content.js';
-const { title = site.name, page = {}, pagination = null } = Astro.props;
+const { title = site.name, page = {}, pagination = null, refresh = '' } = Astro.props;
 const isHome = pagination?.page === 1;
 const isAbout = page.theme === 'about' && page.url !== '/about/skins.html';
 const isSkins = page.url === '/about/skins.html';
 const isTags = page.url?.startsWith('/tags/');
 const showLinks = isHome;
 const documentTitle = !title || title === site.name ? site.name : `${title} · ${site.name}`;
+const metaKeywords = [...(page.tags || []), site.keywords].filter(Boolean).join(',');
+const metaDescription = [page.title ? `${page.title}.` : '', site.description].filter(Boolean).join(' ');
 ---
 <!DOCTYPE html>
-<html data-theme={site.skin}>
+<html lang="zh-CN" data-theme={site.skin}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-<meta name="keywords" content={`${page.tags?.join(',') || ''}${site.keywords}`}>
-<meta name="description" content={`${page.title ? `${page.title}.` : ''} ${site.description}`}>
+<meta name="keywords" content={metaKeywords}>
+<meta name="description" content={metaDescription}>
+{refresh && <meta http-equiv="refresh" content={refresh} />}
 <title>{documentTitle}</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +55,7 @@ const documentTitle = !title || title === site.name ? site.name : `${title} · $
 <form action="https://cse.google.com/cse" id="cse-search-box" target="_blank" method="get">
     <input type="hidden" name="cx" value="partner-pub-9632487167722126:3933851880" />
     <input type="hidden" name="ie" value="UTF-8" />
-    <input type="search" name="q" placeholder="Search" accesskey="s" lang="zh-cn" autocomplete="off" x-webkit-speech webkit-grammar="builtin:translate" />
+    <input type="search" name="q" placeholder="Search" accesskey="s" lang="zh-cn" autocomplete="off" />
 </form>
 </div>
 <div class="content layout">
@@ -61,15 +64,15 @@ const documentTitle = !title || title === site.name ? site.name : `${title} · $
 {showLinks ? (
 <div class="footer layout">
 <h6>Links</h6>
-{friendLinks.map((link) => <a target="_blank" title={link.title} href={link.href}>{link.text}</a>)}
+{friendLinks.map((link) => <a target="_blank" rel="noopener noreferrer" title={link.title} href={link.href}>{link.text}</a>)}
     <nav class="footer-menu" aria-label="Footer navigation">
-        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author">©<img alt="Yeh" src="/favicon.ico" /></a>
+        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.ico" /></a>
     </nav>
 </div>
 ) : (
 <div class="footer layout">
 <h6>Sponsors</h6>
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-9632487167722126"
@@ -79,7 +82,7 @@ const documentTitle = !title || title === site.name ? site.name : `${title} · $
 (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
     <nav class="footer-menu" aria-label="Footer navigation">
-        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author">©<img alt="Yeh" src="/favicon.ico" /></a>
+        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.ico" /></a>
     </nav>
 </div>
 )}

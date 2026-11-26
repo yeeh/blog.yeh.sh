@@ -3,11 +3,12 @@ import { getAllTags, getPosts, site } from '../lib/content.js';
 export function GET() {
   const now = new Date().toISOString();
   const staticUrls = [
-    ['', 'daily', '1.0'],
+    ['/', 'daily', '1.0'],
     ['/about/', 'daily', '0.2'],
     ['/about/link.html', 'daily', '1.0'],
     ['/about/log.html', 'daily', '1.0'],
     ['/about/privacy.html', 'daily', '1.0'],
+    ['/about/skins.html', 'monthly', '0.4'],
     ['/tags/', 'weekly', '0.5'],
   ];
   const staticXml = staticUrls.map(([url, freq, priority]) => `	<url>

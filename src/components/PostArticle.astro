@@ -27,8 +27,10 @@ const hasMeta = page.date || page.tags.length > 0 || page.comment !== false;
 
     if (imageLink) {
       imageLink.target = '_blank';
-      if (!/noopener/.test(imageLink.rel)) {
-        imageLink.rel = (imageLink.rel ? imageLink.rel + ' ' : '') + 'noopener';
+      var rels = (imageLink.rel || '').split(/\s+/).filter(Boolean);
+      if (rels.indexOf('noopener') === -1) {
+        rels.push('noopener');
+        imageLink.rel = rels.join(' ');
       }
       return;
     }
@@ -50,8 +52,6 @@ const hasMeta = page.date || page.tags.length > 0 || page.comment !== false;
 </footer>
 )}
 {showComments && (
-<>
-<meta property="og:title" content="giscus" />
 <div id="comments">
     <script src="https://giscus.app/client.js"
             data-repo="yeeh/blog.yeh.sh"
@@ -70,5 +70,4 @@ const hasMeta = page.date || page.tags.length > 0 || page.comment !== false;
             async>
     </script>
 </div>
-</>
 )}
