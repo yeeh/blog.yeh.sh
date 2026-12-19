@@ -36,7 +36,7 @@ tags: AI Homelab 随身路由器 Mudi7 openwrt SDWAN Tailscale
 
 ### 跨省住处（B / C）
 
-- **B 处**：UniFi UDM + ARM RK3576（协议同上），双 WAN（50M 上 / 1000M 下动态公网 IPv4/IPv6 + 30M 上 / 100M 下公网 IPv6），有 UPS
+- **B 处**：UniFi UDM + ARM RK3576（协议同上），双 WAN（50M 上 / 1000M 下动态公网 IPv4/IPv6 + 30M 上 / 100M 下动态公网 IPv6），有 UPS
 - **C 处**：UniFi UCG + ARM RK3566（协议同上），单 WAN（30M 上 / 300M 下动态公网 IPv6），无 UPS
 
 三处住宅之间已组 SD-WAN。另外还有一套独立维护的办公室网络，上行同样只有 50M，分流思路与住宅一致，因不参与上述三地互联，这里不展开。
