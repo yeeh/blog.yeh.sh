@@ -34,6 +34,8 @@ tags: AI Homelab 随身路由器 Mudi7 openwrt SDWAN Tailscale
   - Mac mini × 2：回家入口 3，全 WAN 入口，协议 Tailscale
 - **供电**：配 UPS
 
+![常住地（A）网络机柜与 UPS](/uploads/2026/12-19-homelab-rack.jpg)
+
 ### 跨省住处（B / C）
 
 - **B 处**：UniFi UDM + ARM RK3576（协议同上），双 WAN（50M 上 / 1000M 下动态公网 IPv4/IPv6 + 30M 上 / 100M 下动态公网 IPv6），有 UPS
