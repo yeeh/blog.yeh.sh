@@ -3,7 +3,7 @@ layout: post
 title: godaddy的email系统不认dnspod.cn的dns
 date: 2013-07-25 07:34:56
 categories: 好
-tags: godaddy dns dnspod
+tags: godaddy DNS dnspod
 ---
 
 本站域名注册在godaddy，邮箱是google apps托管，之前一直用dnspod.com的解析（解析服务器是A.DNSPOD.COM，B.DNSPOD.COM，C.DNSPOD.COM），上个月把解析迁移到了dnspod.cn（解析服务器是F1G1NS1.DNSPOD.NET，F1G1NS2.DNSPOD.NET），dnspod.com和dnspod.cn是同一家公司的。

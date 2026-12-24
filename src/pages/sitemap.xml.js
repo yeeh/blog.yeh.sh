@@ -4,11 +4,11 @@ export function GET() {
   const now = new Date().toISOString();
   const staticUrls = [
     ['/', 'daily', '1.0'],
-    ['/about/', 'daily', '0.2'],
-    ['/about/link.html', 'daily', '1.0'],
-    ['/about/log.html', 'daily', '1.0'],
-    ['/about/privacy.html', 'daily', '1.0'],
-    ['/about/skins.html', 'monthly', '0.4'],
+    ['/about/', 'monthly', '0.4'],
+    ['/about/link.html', 'monthly', '0.3'],
+    ['/about/log.html', 'monthly', '0.3'],
+    ['/about/privacy.html', 'monthly', '0.3'],
+    ['/about/skins.html', 'monthly', '0.3'],
     ['/tags/', 'weekly', '0.5'],
   ];
   const staticXml = staticUrls.map(([url, freq, priority]) => `	<url>
@@ -21,7 +21,7 @@ export function GET() {
 		<loc>${site.url}${post.url}</loc>
 		<lastmod>${post.dateXml}</lastmod>
 		<changefreq>monthly</changefreq>
-		<priority>0.2</priority>
+		<priority>0.8</priority>
 	</url>`).join('\n');
   const tagXml = getAllTags().map((tag) => `	<url>
 		<loc>${site.url}${tag.url}</loc>

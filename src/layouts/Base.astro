@@ -1,14 +1,17 @@
 ---
 import { site, friendLinks } from '../lib/content.js';
 const { title = site.name, page = {}, pagination = null, refresh = '' } = Astro.props;
-const isHome = pagination?.page === 1;
+const isHome = page.url === '/';
+const isIndex = page.url === '/' || page.url?.startsWith('/page/');
 const isAbout = page.theme === 'about' && page.url !== '/about/skins.html';
 const isSkins = page.url === '/about/skins.html';
 const isTags = page.url?.startsWith('/tags/');
 const showLinks = isHome;
 const documentTitle = !title || title === site.name ? site.name : `${title} · ${site.name}`;
 const metaKeywords = [...(page.tags || []), site.keywords].filter(Boolean).join(',');
-const metaDescription = [page.title ? `${page.title}.` : '', site.description].filter(Boolean).join(' ');
+const metaDescription = page.summary || [page.title ? `${page.title}.` : '', site.description].filter(Boolean).join(' ');
+const canonicalUrl = page.url && page.url !== '/404.html' ? `${site.url}${page.url}` : '';
+const ogType = page.kind === 'post' ? 'article' : 'website';
 ---
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme={site.skin}>
@@ -18,6 +21,12 @@ const metaDescription = [page.title ? `${page.title}.` : '', site.description].f
 <meta name="keywords" content={metaKeywords}>
 <meta name="description" content={metaDescription}>
 <meta name="theme-color" content="#f3faed">
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={documentTitle}>
+<meta property="og:description" content={metaDescription}>
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 {refresh && <meta http-equiv="refresh" content={refresh} />}
 <title>{documentTitle}</title>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +68,7 @@ const metaDescription = [page.title ? `${page.title}.` : '', site.description].f
 <span class="tagline">{site.tagline}</span>
 </header>
 <nav class="nav layout" role="navigation">
-<a href="/" class:list={[pagination?.page === 1 && 'selected']}>Index</a>
+<a href="/" class:list={[isIndex && 'selected']}>Index</a>
 <a href="/tags/" class:list={[isTags && 'selected']}>Tags</a>
 <a href="/about/skins.html" class:list={[isSkins && 'selected']}>Skins</a>
 <a href="/about/" class:list={[isAbout && 'selected']}>About</a>
