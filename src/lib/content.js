@@ -22,6 +22,10 @@ export const friendLinks = [
 
 const root = process.cwd();
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false });
+const defaultTableOpen = md.renderer.rules.table_open || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
+const defaultTableClose = md.renderer.rules.table_close || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
+md.renderer.rules.table_open = (...args) => `<div class="table-wrap">${defaultTableOpen(...args)}`;
+md.renderer.rules.table_close = (...args) => `${defaultTableClose(...args)}</div>`;
 
 const linkContent = '<div class="friend-links">\n'
   + friendLinks

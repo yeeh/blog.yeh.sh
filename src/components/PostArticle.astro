@@ -28,17 +28,16 @@ const hasMeta = page.date || page.tags.length > 0 || page.comment !== false;
     if (imageLink) {
       imageLink.target = '_blank';
       var rels = (imageLink.rel || '').split(/\s+/).filter(Boolean);
-      if (rels.indexOf('noopener') === -1) {
-        rels.push('noopener');
-        imageLink.rel = rels.join(' ');
-      }
+      if (rels.indexOf('noopener') === -1) rels.push('noopener');
+      if (rels.indexOf('noreferrer') === -1) rels.push('noreferrer');
+      imageLink.rel = rels.join(' ');
       return;
     }
 
     var link = document.createElement('a');
     link.href = img.currentSrc || img.src;
     link.target = '_blank';
-    link.rel = 'noopener';
+    link.rel = 'noopener noreferrer';
     img.style.cursor = 'zoom-in';
     img.parentNode.insertBefore(link, img);
     link.appendChild(img);
@@ -46,28 +45,35 @@ const hasMeta = page.date || page.tags.length > 0 || page.comment !== false;
 </script>
 )}
 {showPostPagination && (
-<footer class="pagination" role="navigation">
+<footer class="pagination pagination-post" role="navigation">
 {page.next && <a class="pagination-next" href={page.next.url} title={page.next.title}>&lt;&lt;{page.next.title}</a>}
 {page.previous && <a class="pagination-prev" href={page.previous.url} title={page.previous.title}>{page.previous.title}&gt;&gt;</a>}
 </footer>
 )}
 {showComments && (
-<div id="comments">
-    <script src="https://giscus.app/client.js"
-            data-repo="yeeh/blog.yeh.sh"
-            data-repo-id="MDEwOlJlcG9zaXRvcnkxMDg2MTA1NA=="
-            data-category="General"
-            data-category-id="DIC_kwDOAKW5_s4CQ-D5"
-            data-mapping="url"
-            data-strict="0"
-            data-reactions-enabled="1"
-            data-emit-metadata="0"
-            data-input-position="top"
-            data-theme="preferred_color_scheme"
-            data-lang="en"
-            data-loading="lazy"
-            crossorigin="anonymous"
-            async>
-    </script>
-</div>
+<div id="comments"></div>
+<script is:inline>
+(() => {
+  const container = document.getElementById('comments');
+  if (!container) return;
+  const theme = document.documentElement.getAttribute('data-theme') === 'summer' ? 'dark' : 'light';
+  const s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  s.dataset.repo = 'yeeh/blog.yeh.sh';
+  s.dataset.repoId = 'MDEwOlJlcG9zaXRvcnkxMDg2MTA1NA==';
+  s.dataset.category = 'General';
+  s.dataset.categoryId = 'DIC_kwDOAKW5_s4CQ-D5';
+  s.dataset.mapping = 'url';
+  s.dataset.strict = '0';
+  s.dataset.reactionsEnabled = '1';
+  s.dataset.emitMetadata = '0';
+  s.dataset.inputPosition = 'top';
+  s.dataset.theme = theme;
+  s.dataset.lang = 'en';
+  s.dataset.loading = 'lazy';
+  container.appendChild(s);
+})();
+</script>
 )}

@@ -17,6 +17,7 @@ const metaDescription = [page.title ? `${page.title}.` : '', site.description].f
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <meta name="keywords" content={metaKeywords}>
 <meta name="description" content={metaDescription}>
+<meta name="theme-color" content="#f3faed">
 {refresh && <meta http-equiv="refresh" content={refresh} />}
 <title>{documentTitle}</title>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -26,12 +27,21 @@ const metaDescription = [page.title ? `${page.title}.` : '', site.description].f
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script is:inline>
 (function () {
+  var themeColors = { spring:'#f3faed', summer:'#0b0b0a', autumn:'#f7f1e8', winter:'#fbfbfa' };
+  function syncThemeColor(skin) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && themeColors[skin]) meta.setAttribute('content', themeColors[skin]);
+  }
+  window.__syncBlogThemeColor = syncThemeColor;
   try {
     var aliases = { mono:'winter', swiss:'winter', ink:'summer', warm:'autumn', signal:'spring' };
     var skin = localStorage.getItem('yeh-blog-skin');
     skin = aliases[skin] || skin;
     if (/^(spring|summer|autumn|winter)$/.test(skin || '')) {
       document.documentElement.setAttribute('data-theme', skin);
+      syncThemeColor(skin);
+    } else {
+      syncThemeColor(document.documentElement.getAttribute('data-theme') || 'spring');
     }
   } catch (e) {}
 }());
@@ -40,6 +50,8 @@ const metaDescription = [page.title ? `${page.title}.` : '', site.description].f
 <link rel="alternate" type="application/rss+xml" title="叶子" href="/rss.xml">
 </head>
 <body>
+<div class="shell">
+<aside class="sidebar">
 <header class="header layout">
 <h1>
 <a class="sitetitle" href="/" title={site.name} rel="home">{site.name}</a>
@@ -59,15 +71,12 @@ const metaDescription = [page.title ? `${page.title}.` : '', site.description].f
     <input type="search" name="q" placeholder="Search" accesskey="s" lang="zh-cn" autocomplete="off" />
 </form>
 </div>
-<div class="content layout">
-<slot />
-</div>
 {showLinks ? (
 <div class="footer layout">
 <h6>Links</h6>
 {friendLinks.map((link) => <a target="_blank" rel="noopener noreferrer" title={link.title} href={link.href}>{link.text}</a>)}
     <nav class="footer-menu" aria-label="Footer navigation">
-        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.ico" /></a>
+        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.png" /></a>
     </nav>
 </div>
 ) : (
@@ -83,9 +92,14 @@ const metaDescription = [page.title ? `${page.title}.` : '', site.description].f
 (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
     <nav class="footer-menu" aria-label="Footer navigation">
-        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.ico" /></a>
+        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.png" /></a>
     </nav>
 </div>
 )}
+</aside>
+<main class="content layout">
+<slot />
+</main>
+</div>
 </body>
 </html>

@@ -38,6 +38,7 @@ Pick a season. It is saved locally in this browser.
   function apply(skin) {
     skin = normalize(skin);
     root.setAttribute('data-theme', skin);
+    if (window.__syncBlogThemeColor) window.__syncBlogThemeColor(skin);
     try { localStorage.setItem(key, skin); } catch (e) {}
     buttons.forEach(function (button) {
       button.setAttribute('aria-pressed', button.getAttribute('data-skin') === skin ? 'true' : 'false');
