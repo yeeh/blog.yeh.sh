@@ -2,63 +2,31 @@
 
 Source for <https://blog.yeh.sh>.
 
-This repository contains a Jekyll blog published with GitHub Pages.
+Personal static blog built with Astro and deployed to GitHub Pages.
 
 ## Structure
 
-- `_config.yml` — site configuration
-- `_layouts/` — page layouts
-- `_includes/` — reusable partials
-- `_posts/` — blog posts
-- `about/` — standalone pages
-- `assets/` — static assets
-- `uploads/` — historical post images
-- `CNAME` — custom domain for GitHub Pages
+- `_posts/` — Markdown blog posts
+- `about/` — standalone pages (`index`, `skins`, `link`, `log`, `privacy`)
+- `src/` — Astro layouts, components, pages, and content loader (`src/lib/content.js`)
+- `public/` — static assets (`/assets/css.css`, favicons, `CNAME`, `robots.txt`, historical `uploads/`)
+- `scripts/flatten-html-routes.js` — flattens `*.html/index.html` build outputs to `*.html`
 
 ## Local development
 
-### Prerequisites
-
-- Ruby 3.1+
-- Bundler
-
-A `.ruby-version` file is included for local version managers.
-
-### Install dependencies
-
-```bash
-bundle install
-```
-
-### Run locally
-
-```bash
-bundle exec jekyll serve
-```
-
-Then open <http://127.0.0.1:4000/>.
-
-### Build locally
-
-```bash
-bundle exec jekyll build
-```
-
-Generated output goes to `_site/`.
+- Node.js 22+
+- Install: `npm install`
+- Dev server: `npm run dev`
+- Build: `npm run build` (outputs to `dist/`)
 
 ## Deployment
 
-The site is configured to deploy to GitHub Pages with GitHub Actions from the `gh-pages` branch.
-
-Workflow file:
-
-- `.github/workflows/pages.yml`
+Pushes to `main` deploy automatically via GitHub Actions (`.github/workflows/pages.yml`) to GitHub Pages.
 
 ## Notes
 
-- Pagination is enabled with `jekyll-paginate`.
-- The custom domain is `blog.yeh.sh`.
-- Comments are embedded via giscus in the site templates.
+- Comments are embedded via giscus (`data-mapping="url"`).
+- `package.json` temporarily overrides transitive dependencies under `astro -> svgo` (`css-what`, `css-select`, `domutils`) to address upstream security advisories. Remove these overrides once `svgo` natively upgrades to `css-what >= 8.1.0`, `css-select >= 7.0.0`, and `domutils >= 4.1.2`.
 
 ## License
 
