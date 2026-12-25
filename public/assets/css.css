@@ -2,6 +2,14 @@
  * Quiet monochrome theme for blog.yeh.sh.
  * The site is intentionally plain: strong typography, thin rules, no decoration.
  */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+}
 :root {
   color-scheme: light dark;
   --bg: #fff;
@@ -24,7 +32,7 @@
   --content: 720px;
   --side: 220px;
   --gap: clamp(32px, 7vw, 96px);
-  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --sans: "Inter", "Inter Fallback", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --mono: "JetBrains Mono";
   --mono-fallback: "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", ui-monospace, monospace;
 }
@@ -325,6 +333,7 @@ code, kbd, pre, samp { font-family: var(--mono), var(--mono-fallback); font-size
   font-weight: 420;
   line-height: 1.12;
   letter-spacing: -.03em;
+  text-wrap: balance;
 }
 .archive-title a { text-decoration: none; }
 @media (hover: hover) {
@@ -444,6 +453,7 @@ pre {
 }
 :not(pre) > code,
 kbd {
+  font-size: .875em;
   padding: .14em .32em;
   border: 1px solid var(--line);
   border-radius: var(--radius-soft);
@@ -464,6 +474,7 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
   font-size: .95rem;
+  font-variant-numeric: tabular-nums;
 }
 th, td {
   padding: .55rem .7rem;
