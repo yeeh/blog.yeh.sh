@@ -29,8 +29,8 @@ const ogType = page.kind === 'post' ? 'article' : 'website';
 {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 {refresh && <meta http-equiv="refresh" content={refresh} />}
 <title>{documentTitle}</title>
-<link rel="icon" type="image/png" href="/favicon.png?v=2">
-<link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico?v=2">
+<link rel="icon" type="image/png" href="https://yeh.sh/favicon.png?v=2">
+<link rel="icon" type="image/x-icon" sizes="32x32" href="https://yeh.sh/favicon.ico?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@ const ogType = page.kind === 'post' ? 'article' : 'website';
 <h6>Links</h6>
 {friendLinks.map((link) => <a target="_blank" rel="noopener noreferrer" title={link.title} href={link.href}>{link.text}</a>)}
     <nav class="footer-menu" aria-label="Footer navigation">
-        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.png?v=2" /></a>
+        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="https://yeh.sh/favicon.png?v=2" /></a>
     </nav>
 </div>
 ) : (
@@ -101,7 +101,7 @@ const ogType = page.kind === 'post' ? 'article' : 'website';
 (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
     <nav class="footer-menu" aria-label="Footer navigation">
-        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="/favicon.png?v=2" /></a>
+        <a class="rss" href="/rss.xml" rel="feed">RSS<span class="rss-icon" aria-hidden="true">ᯤ</span></a><a class="copyright" href={site.urlyeh} title="Yeh" target="_blank" rel="author noopener noreferrer">©<img alt="Yeh" src="https://yeh.sh/favicon.png?v=2" /></a>
     </nav>
 </div>
 )}
